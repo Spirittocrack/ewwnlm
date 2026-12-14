@@ -1,0 +1,43 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "void"
+version = "1.1.0"
+description = "A minimal, user-level Windows disk cleanup tool"
+authors = ["savpx"]
+license = "GPL-3.0-only"
+edition = "2024"
+
+[lib]
+# The `_lib` suffix keeps the library name distinct from the binary name on Windows.
+# See https://github.com/rust-lang/cargo/issues/8519
+name = "void_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows = { version = "0.62.2", features = [
+  "Win32_Foundation",
+  # `RegCreateKeyExW` is gated behind this feature, and the create fallback in
+  # `autostart.rs` keeps a genuinely missing Run key working.
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Registry",
+  "Win32_UI_Shell",
+] }
+# `#[implement]` expands to `::windows_core` paths. This is the same crate
+# and version already pulled in by `windows`; the direct edge adds no package.
+windows-core = "0.62.2"
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

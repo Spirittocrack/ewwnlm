@@ -1,0 +1,95 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+@font-face {
+  font-family: "Departure Mono";
+  src: url("./assets/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --fg: #ffffff;
+  --accent: #ff5c8a;
+
+  --ink-80: rgba(255, 255, 255, 0.8);
+  --ink-70: rgba(255, 255, 255, 0.7);
+  --ink-55: rgba(255, 255, 255, 0.55);
+  --ink-50: rgba(255, 255, 255, 0.5);
+  --ink-45: rgba(255, 255, 255, 0.45);
+  --ink-35: rgba(255, 255, 255, 0.35);
+  --ink-25: rgba(255, 255, 255, 0.25);
+
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --line-control: rgba(255, 255, 255, 0.32);
+
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-active: rgba(255, 255, 255, 0.08);
+
+  --wordmark-size: 143px;
+  --bar-width: 88px;
+  --bar-gap: -10px;
+  --panel-width: 460px;
+  --panel-height: 55px;
+  --panel-font: 22px;
+  --panel-gap: 11px;
+  --inset: 20px;
+  --lift: 88px;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --wordmark-size: 99px;
+    --bar-width: 66px;
+    --bar-gap: -4px;
+    --panel-width: 400px;
+    --panel-height: 44px;
+    --panel-font: 18px;
+    --panel-gap: 9px;
+    --inset: 16px;
+    --lift: 62px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --wordmark-size: 176px;
+    --bar-gap: -15px;
+    --panel-width: 520px;
+    --inset: 24px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg);
+}
+
+body {
+  overflow: hidden;
+  color: var(--fg);
+  background-color: var(--bg);
+  font-family: "Departure Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  font-synthesis: none;
+  user-select: none;
+}
+
+#app {
+  height: 100%;
+}
